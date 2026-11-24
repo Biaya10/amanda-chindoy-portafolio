@@ -1,0 +1,152 @@
+/* Portafolio Amanda Chindoy — Minimalista Pastel / Warm Minimalist */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  --rosa: #FCEFED;
+  --salvia: #9CA695;
+  --cobre: #A97C62;
+  --pizarra: #34414C;
+  --blanco: #FFFFFF;
+  --salvia-suave: #E4E8E0;
+  --font-titulo: 'Playfair Display', serif;
+  --font-texto: 'Inter', sans-serif;
+  --sombra: 0 10px 30px rgba(52, 65, 76, .08);
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+body {
+  background: var(--rosa);
+  color: var(--pizarra);
+  font-family: var(--font-texto);
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+h1, h2, h3, h4 { font-family: var(--font-titulo); font-weight: 400; color: var(--pizarra); }
+h1 em, h2 em { font-style: italic; color: var(--cobre); }
+a { color: var(--cobre); }
+a:hover { color: var(--pizarra); }
+:focus-visible { outline: 2px solid var(--cobre); outline-offset: 3px; }
+
+/* Navbar */
+.navbar { background: rgba(252, 239, 237, .92) !important; backdrop-filter: blur(8px); transition: box-shadow .3s; }
+.navbar.scrolled { box-shadow: 0 2px 20px rgba(52, 65, 76, .08); }
+.navbar-brand { font-family: var(--font-titulo); font-size: 1.7rem; font-weight: 600; color: #1f2a33; letter-spacing: .01em; }
+.navbar-brand:hover { color: var(--cobre); }
+.navbar .nav-link { font-size: .85rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: #1f2a33; }
+.navbar .nav-link:hover, .navbar .nav-link.active { color: var(--cobre); }
+.nombre-hero { font-family: var(--font-titulo); font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 600; color: #1f2a33; margin-bottom: .2rem; }
+
+/* Textos y botones */
+.eyebrow { font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: var(--cobre); font-weight: 500; }
+.eyebrow::before { content: ""; display: inline-block; width: 40px; height: 1px; background: currentColor; margin-right: .6rem; vertical-align: middle; }
+
+.btn-pill {
+  display: inline-block; background: var(--cobre); color: #fff; border-radius: 999px;
+  padding: .75rem 1.7rem; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase;
+  border: 0; text-decoration: none; transition: background .25s, transform .25s;
+}
+.btn-pill:hover { background: var(--pizarra); color: #fff; transform: translateY(-2px); }
+.btn-outline-pill { background: transparent; color: var(--pizarra); border: 1px solid var(--pizarra); }
+.btn-outline-pill:hover { background: var(--pizarra); color: #fff; }
+.link-cobre { font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid var(--cobre); }
+
+/* Hero */
+.hero { padding-top: 4rem; padding-bottom: 5rem; }
+.hero .lead { font-size: 1.1rem; max-width: 34rem; }
+.redes { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1.8rem; }
+.redes a {
+  font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; text-decoration: none;
+  color: var(--pizarra); border: 1px solid rgba(52, 65, 76, .25); border-radius: 999px; padding: .35rem 1rem;
+  transition: all .25s;
+}
+.redes a:hover { background: var(--salvia); border-color: var(--salvia); color: #fff; }
+
+.foto-arco, .foto-placeholder { border-radius: 0 50% 0 50%; aspect-ratio: 4/5; object-fit: cover; box-shadow: var(--sombra); }
+.foto-wrap { position: relative; display: inline-block; width: 75%; }
+.foto-wrap::before {
+  content: ""; position: absolute; inset: 24px -24px -24px 24px; background: var(--salvia);
+  border-radius: 0 50% 0 50%; z-index: 0; opacity: .55;
+}
+.foto-wrap > * { position: relative; z-index: 1; width: 100%; }
+.foto-placeholder {
+  display: none; align-items: center; justify-content: center; background: var(--blanco);
+  font-family: var(--font-titulo); font-size: 5rem; color: var(--cobre);
+}
+
+/* Secciones */
+.seccion { padding: 5.5rem 0; }
+.seccion-salvia { background: var(--salvia-suave); }
+.seccion-titulo { margin-bottom: 3rem; }
+.seccion-titulo h2 { font-size: clamp(2rem, 4vw, 2.8rem); }
+
+/* Sobre mí */
+.dato { border-left: 2px solid var(--cobre); padding-left: 1rem; margin-bottom: 1.2rem; }
+.dato strong { display: block; font-family: var(--font-titulo); font-size: 1.3rem; font-weight: 400; }
+
+/* Proyectos */
+.card-proyecto {
+  background: var(--blanco); border: 0; border-radius: 18px; overflow: hidden; box-shadow: var(--sombra);
+  transition: transform .3s, box-shadow .3s; height: 100%;
+}
+.card-proyecto:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(52, 65, 76, .14); }
+.card-proyecto .thumb {
+  aspect-ratio: 16/10; background: linear-gradient(135deg, var(--salvia-suave), var(--rosa));
+  display: flex; align-items: center; justify-content: center; color: var(--cobre);
+  font-family: var(--font-titulo); font-size: 1.4rem; font-style: italic; overflow: hidden;
+}
+.card-proyecto .thumb img { width: 100%; height: 100%; object-fit: cover; }
+.card-proyecto h3 { font-size: 1.4rem; }
+.card-proyecto .rol { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--cobre); }
+.tag { display: inline-block; font-size: .7rem; letter-spacing: .06em; background: var(--salvia-suave); color: var(--pizarra); padding: .2rem .7rem; border-radius: 999px; margin: 0 .25rem .35rem 0; font-weight: 400; }
+.tag-wip { background: var(--cobre); color: #fff; }
+.card-proyecto .siguiente { font-size: .88rem; margin-bottom: .4rem; }
+.card-proyecto .siguiente strong { color: var(--cobre); font-weight: 500; }
+.cinta { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1.2rem 0 0; }
+.cinta span { font-size: .72rem; letter-spacing: .08em; color: var(--pizarra); border: 1px solid rgba(52, 65, 76, .25); border-radius: 999px; padding: .2rem .8rem; background: rgba(255, 255, 255, .6); }
+.btn-mas { background: none; border: 0; padding: 0; color: var(--pizarra); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; }
+.btn-mas::after { content: " +"; color: var(--cobre); }
+.btn-mas[aria-expanded="true"]::after { content: " \2212"; }
+.btn-mas:hover { color: var(--cobre); }
+.panel-skills { background: var(--blanco); border-radius: 18px; padding: 1.8rem; box-shadow: var(--sombra); }
+.fila-skill { margin-bottom: 1.1rem; }
+.fila-skill .grupo { margin: 0 0 .4rem; }
+.panel-skills .idiomas { font-size: .9rem; border-top: 1px solid var(--salvia-suave); padding-top: 1rem; }
+.grupo { font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--cobre); font-weight: 500; margin: 1rem 0 .4rem; }
+
+/* Tarjetas en arco (habilidades) */
+.card-arco { background: var(--blanco); border-radius: 140px 140px 16px 16px; padding: 3rem 1.5rem 2rem; text-align: center; height: 100%; box-shadow: var(--sombra); }
+.card-arco .icono { font-size: 2rem; color: var(--cobre); }
+.card-arco h3 { font-size: 1.3rem; margin: .5rem 0 1rem; }
+
+/* Timeline */
+.timeline { border-left: 1px solid var(--cobre); padding-left: 1.8rem; }
+.timeline-item { position: relative; margin-bottom: 2rem; }
+.timeline-item::before { content: ""; position: absolute; left: -2.2rem; top: .55rem; width: 11px; height: 11px; border-radius: 50%; background: var(--cobre); }
+.timeline-item .fecha { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--cobre); font-weight: 500; }
+.timeline-item h3 { font-size: 1.25rem; margin: .1rem 0; }
+
+/* Blog */
+.card-blog { background: var(--blanco); border-radius: 18px; padding: 1.8rem; height: 100%; box-shadow: var(--sombra); }
+.card-blog time { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--cobre); }
+
+/* Contacto */
+.seccion-contacto { background: var(--pizarra); color: var(--rosa); }
+.seccion-contacto h2 { color: var(--rosa); }
+.seccion-contacto a { color: var(--rosa); }
+.seccion-contacto .btn-pill:hover { background: var(--rosa); color: var(--pizarra); }
+.contacto-lista { list-style: none; padding: 0; margin: 2rem 0 0; }
+.contacto-lista li { margin-bottom: .6rem; }
+
+footer { background: #2a353f; color: var(--rosa); font-size: .85rem; padding: 1.5rem 0; }
+
+/* Animación de entrada */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+@media (max-width: 575px) { .hero { padding-top: 1.5rem; padding-bottom: 3rem; } }
+@media (max-width: 991px) { .foto-wrap { width: 70%; margin-top: 1rem; } .seccion { padding: 4rem 0; } }
