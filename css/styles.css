@@ -441,3 +441,18 @@ body, .navbar, .cap, .card-proyecto, .panel-skills { transition: background-colo
 .tag:hover .bi { color: #fff; }
 [data-theme="dark"] .devicon-github-original, [data-theme="dark"] .devicon-nodejs-plain, [data-theme="dark"] .devicon-json-plain { filter: brightness(0) invert(1); }
 .chip i { font-size: 1.05rem; vertical-align: -2px; margin-right: .15rem; }
+
+/* ===== Texto justificado ===== */
+.hero .lead,
+#sobre-mi .col-lg-8 p,
+.cap p,
+.b-item p,
+.b-lua p {
+  text-align: justify;
+  text-align-last: left;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  overflow-wrap: break-word;
+}
+.b-lua p { text-align: justify; }
+@media (max-width: 575px) { .b-lua p { text-align: center; text-align-last: center; } }
